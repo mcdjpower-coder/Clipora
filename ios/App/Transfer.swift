@@ -14,7 +14,7 @@ final class Transfer: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
     private var exporter: AVAssetExportSession?
     private let lock = NSLock()
     var update: (String, Float?) -> Void = { _,_ in }
-    private let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+    private let ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/604.1"
 
     static func secure(_ url: URL) -> Bool {
         url.scheme?.lowercased() == "https" && !(url.host ?? "").isEmpty && url.user == nil && url.password == nil
@@ -68,6 +68,13 @@ final class Transfer: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
               let r = Range(m.range(at: 1),in: text) else { return nil }
         return String(text[r])
     }
+    private static func downloadable(_ item: [String:Any]) -> Bool {
+        guard item["privateItem"] as? Bool != true, item["isProhibited"] as? Bool != true else { return false }
+        let controls = item["video_control"] as? [String:Any] ?? item["videoControl"] as? [String:Any]
+        if let allow = controls?["allow_download"] as? Bool ?? controls?["allowDownload"] as? Bool { return allow }
+        let author = item["author"] as? [String:Any]
+        return author?["downloadSetting"] as? Int == 0
+    }
     static func source(_ html: String, base: URL) throws -> URL {
         let host = base.host?.lowercased() ?? ""
         if host == "tiktok.com" || host.hasSuffix(".tiktok.com") {
@@ -77,8 +84,7 @@ final class Transfer: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
                   let detail = scope["webapp.video-detail"] as? [String:Any],
                   let info = detail["itemInfo"] as? [String:Any],
                   let item = info["itemStruct"] as? [String:Any],
-                  let controls = item["video_control"] as? [String:Any] ?? item["videoControl"] as? [String:Any],
-                  (controls["allow_download"] as? Bool ?? controls["allowDownload"] as? Bool) == true,
+                  downloadable(item),
                   let video = item["video"] as? [String:Any], let address = video["downloadAddr"] as? String,
                   let url = URL(string: address), secure(url) else {
                 throw Problem("TikTok liefert keinen freigegebenen Download. Prüfe in TikTok, ob „Video speichern“ verfügbar ist.")

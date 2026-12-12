@@ -27,6 +27,8 @@ final class Home: UIViewController, UITextFieldDelegate {
     private var start: UIButton!
     private var paste: UIButton!
     private var share: UIButton!
+    private var original: UIButton!
+    private var originalURL: URL?
     private var transfer: Transfer?
     private var current: Task<Void,Never>?
     private var saved: URL?
@@ -109,6 +111,8 @@ final class Home: UIViewController, UITextFieldDelegate {
         stack.addArrangedSubview(status)
         share = button("Teilen oder in Fotos sichern",#selector(send))
         share.isHidden = true
+        original = button("Originalvideo öffnen  ↗",#selector(openOriginal))
+        original.isHidden = true
         button("Hilfe und Updates  ↗",#selector(help))
         button("♡  Freiwillig unterstützen  ↗",#selector(support))
         label("Clipora  ·  iPhone Beta 1  ·  GPLv3",13,.lightGray)
@@ -123,6 +127,9 @@ final class Home: UIViewController, UITextFieldDelegate {
         #endif
     }
     func textFieldShouldReturn(_ textField:UITextField) -> Bool { textField.resignFirstResponder(); return true }
+    @objc private func openOriginal() {
+        if let url = originalURL { UIApplication.shared.open(url) }
+    }
     @objc private func help() { UIApplication.shared.open(URL(string:"https://mcdjpower-coder.github.io/Clipora/#iphone")!) }
     @objc private func support() { UIApplication.shared.open(URL(string:"https://streamelements.com/crankberlintv/tip")!) }
     @objc private func pasteLink() {
@@ -142,7 +149,7 @@ final class Home: UIViewController, UITextFieldDelegate {
         start.setTitle(on ? "Abbrechen" : "Herunterladen  ↓",for:.normal)
         UIApplication.shared.isIdleTimerDisabled = on
         progress.isHidden = true
-        if on { share.isHidden = true }
+        if on { share.isHidden = true; original.isHidden = true }
     }
     @objc private func download() {
         view.endEditing(true)
@@ -181,6 +188,11 @@ final class Home: UIViewController, UITextFieldDelegate {
                 #endif
             } catch {
                 guard transfer === engine else { return }
+                let host = url.host?.lowercased() ?? ""
+                if ["youtube.com","tiktok.com","youtu.be"].contains(where:{host == $0 || host.hasSuffix("."+$0)}) {
+                    originalURL = url
+                    original.isHidden = false
+                }
                 status.text = error is Problem || error is URLError ? error.localizedDescription :
                     "Video nicht verfügbar. Prüfe die Freigabe und den Link oder versuche eine andere Qualität."
                 #if DEBUG && targetEnvironment(simulator)
@@ -201,6 +213,9 @@ final class Home: UIViewController, UITextFieldDelegate {
               (try? Transfer.source(html.replacingOccurrences(of:"true",with:"false"),base:tik)) == nil,
               (try? Transfer.link("javascript:alert(1)")) == nil,
               try Transfer.source("<video src='demo.mp4'>",base:url) == url else { throw Problem("Parser check") }
+        let profile = html.replacingOccurrences(of:#""videoControl":{"allowDownload":true}"#,with:#""author":{"downloadSetting":0}"#)
+        guard try Transfer.source(profile,base:tik) == url,
+              (try? Transfer.source(profile.replacingOccurrences(of:":0",with:":3"),base:tik)) == nil else { throw Problem("Profile check") }
         let sound = try await Transfer().run(url,limit:720,audioOnly:true)
         guard !AVURLAsset(url:sound).tracks(withMediaType:.audio).isEmpty else { throw Problem("Missing audio") }
         report("PASS video audio links")

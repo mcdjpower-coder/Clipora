@@ -28,7 +28,7 @@ jobs:
           mkdir Payload
           cp -R out/Build/Products/Release-iphoneos/Clipora.app Payload/
           plutil -p Payload/Clipora.app/Info.plist
-          lipo -verify_arch arm64 Payload/Clipora.app/Clipora
+          lipo Payload/Clipora.app/Clipora -verify_arch arm64
           ditto -c -k --keepParent Payload Clipora.ipa
           shasum -a 256 Clipora.ipa > Clipora.ipa.sha256
       - uses: actions/upload-artifact@v4
@@ -47,3 +47,4 @@ jobs:
           path: |
             ios/*.png
             ios/*.log
+

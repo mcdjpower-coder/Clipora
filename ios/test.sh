@@ -2,7 +2,7 @@
 set -euo pipefail
 device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(d["udid"] for os,ds in reversed(list(json.load(sys.stdin)["devices"].items())) if ".iOS-" in os for d in ds if "iPhone" in d["name"]))')
 xcrun simctl boot "$device" || true
-xcodebuild -project Clipora.xcodeproj -scheme Clipora -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath out ONLY_ACTIVE_ARCH=NO build | tee simulator.log | tail -15
+xcodebuild -project Clipora.xcodeproj -scheme Clipora -configuration Debug -destination 'generic/platform=iOS Simulator' -derivedDataPath out ARCHS="$(uname -m)" ONLY_ACTIVE_ARCH=NO build | tee simulator.log | tail -15
 xcrun simctl bootstatus "$device" -b
 xcrun simctl install "$device" out/Build/Products/Debug-iphonesimulator/Clipora.app
 id=io.github.mcdjpowercoder.clipora
@@ -20,3 +20,4 @@ xcrun simctl terminate "$device" "$id"
 xcrun simctl launch "$device" "$id"
 sleep 3
 xcrun simctl io "$device" screenshot home.png
+
