@@ -8,6 +8,16 @@ adb shell am start -n io.github.mcdjpowercoder.clipora/.MainActivity -a android.
 sleep 6
 adb shell uiautomator dump /sdcard/screen.xml
 adb pull /sdcard/screen.xml .
+if ! grep -q 'Herunterladen' screen.xml; then
+  if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then
+    adb shell input keyevent BACK
+    sleep 1
+  fi
+  adb shell input swipe 500 760 500 300 500
+  sleep 1
+  adb shell uiautomator dump /sdcard/screen.xml
+  adb pull /sdcard/screen.xml .
+fi
 grep -o 'text="[^"]*"' screen.xml || true
 adb logcat -d -s AndroidRuntime
 read -r x y < <(python3 -c 'import xml.etree.ElementTree as ET,re
@@ -29,6 +39,7 @@ adb shell uiautomator dump /sdcard/screen.xml
 adb shell cat /sdcard/screen.xml
 adb logcat -d -s AndroidRuntime
 exit 1
+
 
 
 
