@@ -6,3 +6,9 @@ local.properties
 *.p12
 *.apk
 .idea/
+
+ios/out/
+ios/*.xcodeproj/
+ios/Payload/
+*.ipa
+*.ipa.sha256

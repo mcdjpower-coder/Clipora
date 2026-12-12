@@ -1,0 +1,49 @@
+name: iPhone
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v5
+      - name: Generate project
+        run: |
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          xcodebuild -version
+      - name: Build unsigned device package
+        run: |
+          set -o pipefail
+          xcodebuild -project Clipora.xcodeproj -scheme Clipora -configuration Release -destination 'generic/platform=iOS' -derivedDataPath out CODE_SIGNING_ALLOWED=NO build | tee device.log | tail -25
+          mkdir Payload
+          cp -R out/Build/Products/Release-iphoneos/Clipora.app Payload/
+          plutil -p Payload/Clipora.app/Info.plist
+          lipo -verify_arch arm64 Payload/Clipora.app/Clipora
+          ditto -c -k --keepParent Payload Clipora.ipa
+          shasum -a 256 Clipora.ipa > Clipora.ipa.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Clipora-iPhone
+          path: |
+            ios/Clipora.ipa
+            ios/Clipora.ipa.sha256
+          if-no-files-found: error
+      - name: Simulator integration test
+        run: bash test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iPhone-test
+          path: |
+            ios/*.png
+            ios/*.log
