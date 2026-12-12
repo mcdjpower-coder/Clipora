@@ -1,10 +1,15 @@
 #!/bin/bash
 set -eu
+adb shell wm size 1080x2200
+adb shell wm density 320
+adb shell input keyevent 82
 adb install -g test.apk
 adb shell am start -n io.github.mcdjpowercoder.clipora/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT https://raw.githubusercontent.com/mcdjpower-coder/Clipora/main/docs/demo.mp4
-sleep 4
+sleep 6
 adb shell uiautomator dump /sdcard/screen.xml
 adb pull /sdcard/screen.xml .
+grep -o 'text="[^"]*"' screen.xml || true
+adb logcat -d -s AndroidRuntime
 read -r x y < <(python3 -c 'import xml.etree.ElementTree as ET,re
 for el in ET.parse("screen.xml").iter("node"):
  if "Herunterladen" in el.get("text",""):
@@ -24,5 +29,6 @@ adb shell uiautomator dump /sdcard/screen.xml
 adb shell cat /sdcard/screen.xml
 adb logcat -d -s AndroidRuntime
 exit 1
+
 
 
