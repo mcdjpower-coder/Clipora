@@ -137,7 +137,8 @@ final class Home: UIViewController, UITextFieldDelegate {
         present(menu,animated:true)
     }
     private func busy(_ on:Bool) {
-        [field,format,quality,paste].forEach { ($0 as? UIControl)?.isEnabled = !on }
+        let controls: [UIControl] = [field,format,quality,paste]
+        controls.forEach { $0.isEnabled = !on }
         start.setTitle(on ? "Abbrechen" : "Herunterladen  ↓",for:.normal)
         UIApplication.shared.isIdleTimerDisabled = on
         progress.isHidden = true
@@ -206,3 +207,4 @@ final class Home: UIViewController, UITextFieldDelegate {
     }
     #endif
 }
+

@@ -12,3 +12,4 @@ ios/*.xcodeproj/
 ios/Payload/
 *.ipa
 *.ipa.sha256
+ios/Generated/

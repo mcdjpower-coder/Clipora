@@ -1,5 +1,5 @@
 import Foundation
-import AVFoundation
+@preconcurrency import AVFoundation
 import YouTubeKit
 
 struct Problem: LocalizedError {
@@ -56,7 +56,7 @@ final class Transfer: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
                 } catch { continuation.resume(throwing: error) }
             }
             monitor = task.progress.observe(\.fractionCompleted,options:[.new]) { [weak self] progress,_ in
-                guard !page, progress.totalUnitCount > 0 else { return }
+                guard progress.totalUnitCount > 0 else { return }
                 self?.update(name.contains("audio") ? "Ton wird geladen" : "Video wird geladen",Float(progress.fractionCompleted))
             }
             task.resume()
@@ -182,3 +182,4 @@ final class Transfer: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
         return result
     }
 }
+
