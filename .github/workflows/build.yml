@@ -1,5 +1,8 @@
 name: Android
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore: ['docs/**', '*.md']
 permissions:
   contents: read
 jobs:
@@ -19,10 +22,22 @@ jobs:
           mkdir -p src/main/res/raw
           curl -fsSL --retry 3 https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp -o src/main/res/raw/ytdlp
           echo "72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d  src/main/res/raw/ytdlp" | sha256sum -c -
-      - run: gradle assembleRelease
+      - run: gradle assembleRelease assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: unsigned
           path: build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 2
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          disable-animations: true
+          script: bash smoke.sh
+
