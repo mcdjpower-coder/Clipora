@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-adb install test.apk
+adb install -g test.apk
 adb shell am start -n io.github.mcdjpowercoder.clipora/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT https://raw.githubusercontent.com/mcdjpower-coder/Clipora/main/docs/demo.mp4
 sleep 4
 adb shell uiautomator dump /sdcard/screen.xml
@@ -24,4 +24,5 @@ adb shell uiautomator dump /sdcard/screen.xml
 adb shell cat /sdcard/screen.xml
 adb logcat -d -s AndroidRuntime
 exit 1
+
 

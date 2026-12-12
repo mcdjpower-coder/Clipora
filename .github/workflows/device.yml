@@ -11,6 +11,10 @@ permissions:
   actions: read
 jobs:
   emulator:
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 30]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,10 +34,11 @@ jobs:
           sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           arch: x86_64
           disable-animations: true
           script: bash smoke.sh
+
 
 
 

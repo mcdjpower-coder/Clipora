@@ -2,7 +2,7 @@ name: Android
 on:
   workflow_dispatch:
   push:
-    paths-ignore: ['docs/**', '*.md']
+    paths-ignore: ['docs/**', '*.md', 'smoke.sh', '.github/workflows/device.yml']
 permissions:
   contents: read
 jobs:
@@ -29,4 +29,5 @@ jobs:
           path: build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 2
+
 
