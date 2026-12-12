@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09171d"><meta name="description" content="Clipora speichert Videos auf Android. Kostenlos, ohne Konto und ohne Werbung. Direkte Videodateien auch auf iPhone und PC öffnen.">
+<title>Clipora – Videos speichern</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><a class="brand" href="./"><img src="icon-192.png" width="36" height="36" alt="">Clipora</a><nav><a href="#web">Web-App</a><a href="#android">Hilfe</a><a href="https://github.com/mcdjpower-coder/Clipora">GitHub ↗</a></nav></header>
+<main><section class="hero"><div><small>ANDROID · BETA 1</small>
+<h1>Link rein.<br><em>Video behalten.</em></h1>
+<p>Speichere Videos oder nur den Ton direkt auf deinem Android-Handy. Kostenlos, werbefrei und ohne Konto.</p>
+<div class="actions"><a class="btn" href="https://github.com/mcdjpower-coder/Clipora/releases/download/v1.0.0-beta.1/Clipora.apk">↓ &nbsp; Android-APK laden</a><a class="outline btn" href="#web">iPhone &amp; Web</a></div>
+<p class="fine">Ab Android 7 · 153 MB · <a href="#android">Installationshilfe</a></p></div>
+<div class="art" aria-hidden="true"><div class="frame"><svg viewBox="0 0 400 410" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#155470"/><stop offset=".62" stop-color="#82efdc"/><stop offset="1" stop-color="#ffc67e"/></linearGradient></defs>
+<rect width="400" height="410" fill="url(#sky)"/><circle cx="277" cy="137" r="67" fill="#ffe2a5"/>
+<path fill="#438f99" d="M0 180L90 106 207 224 296 169 400 106V410H0"/>
+<path fill="#1e6777" d="M0 130L110 202 171 185 239 248 400 156V410H0"/>
+<path fill="#104659" d="M0 210L75 226 196 292 289 255 400 198V410H0"/>
+<path fill="#082934" d="M0 262L150 319 259 315 400 246V410H0"/>
+<circle cx="200" cy="206" r="47" fill="#07181fc4" stroke="white" stroke-width="2"/><path d="M188 184L222 206 188 228Z" fill="white"/>
+<path d="M27 380H373" stroke="#ffffff55" stroke-width="5"/><path d="M27 380H254" stroke="#65edc2" stroke-width="5"/><circle cx="254" cy="380" r="7" fill="#65edc2"/></svg></div>
+<div class="badge"><b>✓</b><div>Video gespeichert<span>Movies / Clipora</span></div></div></div></section>
+<section id="web"><small>WEB-APP &nbsp; / &nbsp; IPHONE &amp; PC</small><h2>Direkte Videodatei öffnen</h2>
+<p>Füge einen HTTPS-Link zu einer MP4-, MOV- oder WebM-Datei ein. Für Seitenlinks von YouTube oder TikTok brauchst du die Android-App.</p>
+<form><input aria-label="Direkter Videolink" required type="url" placeholder="https://…/video.mp4" autocomplete="off"><button class="btn">Video öffnen</button></form>
+<div id="msg" role="status"></div><button id="demo" class="link">Mit Testvideo ausprobieren</button>
+<div id="result" hidden><video controls playsinline preload="metadata"></video>
+<a id="save" class="btn" download rel="noreferrer noopener" target="_blank">Datei öffnen / speichern ↗</a><p class="fine">Öffnet der Browser nur das Video? Wähle im Teilen-Menü „In Dateien sichern“ oder „Video sichern“, falls verfügbar.</p></div>
+</section>
+<section id="android"><small>GUT ZU WISSEN</small><h2>Installation und Hilfe</h2>
+<details open><summary>Wie installiere ich Clipora auf Android?</summary><p>Lade die APK oben herunter und öffne sie. Erlaube bei Bedarf die Installation aus dieser Quelle für deinen Browser und entziehe ihm die Berechtigung danach wieder. Installiere nur die signierte Originaldatei. Prüfsumme und Updates findest du bei den <a href="https://github.com/mcdjpower-coder/Clipora/releases">GitHub-Releases</a>.</p></details>
+<details><summary>Welche Links funktionieren auf Android?</summary><p>Teile den Link mit Clipora oder füge ihn ein. Wähle MP4 oder MP3 und lasse die App offen. Clipora nutzt yt-dlp für viele Seiten, darunter YouTube und TikTok. Verfügbarkeit und Qualität hängen vom Anbieter und Video ab. Anmeldungen, geschützte Inhalte und Livestreams werden nicht unterstützt. Speichere nur Inhalte, für die du die Erlaubnis hast.</p></details>
+<details><summary>Wie nutze ich Clipora auf dem iPhone?</summary><p>Öffne diese Seite in Safari und wähle „Teilen“ und „Zum Home-Bildschirm“. Die Web-App öffnet direkte Videodateien. Ob du sie speichern kannst, hängt vom Dateianbieter und deinem Browser ab. MP3-Konvertierung gibt es nur unter Android.</p></details>
+<details><summary>Welche Daten werden übertragen?</summary><p>Die Android-App verarbeitet Links lokal und kontaktiert die jeweiligen Videoanbieter und deren Dienste. Die Website liegt auf <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>. Beim Öffnen eines Videos erhält der Dateianbieter deine Anfrage und IP-Adresse. Clipora hat keine eigenen Analyse- oder Werbedienste.</p></details>
+</section><section id="support"><small>FREIWILLIG</small><h2>Clipora unterstützen</h2><p>Clipora ist kostenlos und werbefrei. Wenn dir die App gefällt, kannst du meine Arbeit mit einer Spende über StreamElements unterstützen. Alle Funktionen bleiben für alle frei.</p><a class="btn outline" href="https://streamelements.com/crankberlintv/tip" target="_blank" rel="noopener noreferrer">♡ &nbsp; Freiwillig spenden ↗</a></section></main>
+<footer>Clipora · Beta 1 <a href="https://github.com/mcdjpower-coder/Clipora/issues">Fehler melden ↗</a><a href="https://github.com/mcdjpower-coder/Clipora">Quellcode ↗</a></footer>
+</body></html>
+
