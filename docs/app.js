@@ -2,6 +2,7 @@ const select = s => document.querySelector(s);
 const field = select('input'), video = select('video'), message = select('#msg');
 function reset(){
   select('#result').hidden = true;
+  select('#original').hidden = true;
   video.removeAttribute('src');
   video.load(); selectedFile=null;
   message.textContent = '';
@@ -10,6 +11,16 @@ function preview(){
   reset();
   let url;
   try { url = new URL(field.value.trim()); } catch (_) {}
+  if(url && url.protocol==='https:' && !url.username && !url.password &&
+      /(^|\.)(youtube\.com|youtu\.be|tiktok\.com)$/i.test(url.hostname)){
+    const original=select('#original');
+    original.href=url.href;
+    original.hidden=false;
+    message.textContent=url.hostname.endsWith('tiktok.com')
+      ? 'Öffne das Original in TikTok. Wenn der Ersteller es erlaubt, wähle „Teilen“ und „Video speichern“.'
+      : 'YouTube-Seitenlinks kann die Web-App nicht speichern. Öffne das Original, um verfügbare Offline-Optionen zu sehen.';
+    return;
+  }
   if (!url || url.protocol !== 'https:' || url.username || url.password ||
       !/\.(mp4|mov|webm)$/i.test(url.pathname)) {
     message.textContent = 'Bitte einen direkten HTTPS-Dateilink mit .mp4, .mov oder .webm einfügen. Für Seitenlinks nutze Clipora für Android oder iPhone.';

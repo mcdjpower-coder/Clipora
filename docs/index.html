@@ -2,15 +2,16 @@
 <html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09171d"><meta name="description" content="Clipora speichert Videos auf Android und iPhone. Kostenlos, ohne Konto und ohne Werbung. Direkte Videodateien auch auf iPhone und PC öffnen.">
-<title>Clipora – Videos speichern</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Clipora">
+<script defer src="install.js"></script><title>Clipora – Videos speichern</title>
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><header><a class="brand" href="./"><img src="icon-192.png" width="36" height="36" alt="">Clipora</a><nav><a href="#web">Web-App</a><a href="#android">Hilfe</a><a href="https://github.com/mcdjpower-coder/Clipora">GitHub ↗</a></nav></header>
+<body><header><a class="brand" href="./"><img src="icon-192.png" width="36" height="36" alt="">Clipora</a><nav><a href="#web">Web-App</a><a href="#iphone" class="nativeLink">IPA</a><a href="#android">Hilfe</a><a href="https://github.com/mcdjpower-coder/Clipora">GitHub ↗</a></nav></header>
 <main><section class="hero"><div><small>ANDROID &amp; IPHONE · BETA 1</small>
 <h1>Link rein.<br><em>Video behalten.</em></h1>
 <p>Speichere Videos oder nur den Ton direkt auf deinem Smartphone. Kostenlos, werbefrei und ohne Konto.</p>
-<div class="actions"><a class="btn" href="https://github.com/mcdjpower-coder/Clipora/releases/download/v1.0.0-beta.1/Clipora.apk">↓ &nbsp; Android-APK laden</a><a class="outline btn" href="#iphone">iPhone-IPA laden</a></div>
-<p class="fine"><a href="#android">Android 7+ · 153 MB</a> &nbsp;·&nbsp; <a href="#iphone">iPhone mit AltStore Classic</a></p><button class="link" id="share">Clipora teilen ↗</button><span id="feedback" role="status"></span></div>
+<div class="actions"><a class="btn" href="https://github.com/mcdjpower-coder/Clipora/releases/download/v1.0.0-beta.1/Clipora.apk">↓ &nbsp; Android-APK laden</a><a class="outline btn" href="#web">Auf dem iPhone nutzen</a></div>
+<p class="fine"><a href="#android">Android 7+ · 153 MB</a> &nbsp;·&nbsp; <a href="#install">iPhone ohne Computer</a></p><button class="link" id="share">Clipora teilen ↗</button><span id="feedback" role="status"></span></div>
 <div class="art" aria-hidden="true"><div class="frame"><svg viewBox="0 0 400 410" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#155470"/><stop offset=".62" stop-color="#82efdc"/><stop offset="1" stop-color="#ffc67e"/></linearGradient></defs>
 <rect width="400" height="410" fill="url(#sky)"/><circle cx="277" cy="137" r="67" fill="#ffe2a5"/>
@@ -21,29 +22,34 @@
 <circle cx="200" cy="206" r="47" fill="#07181fc4" stroke="white" stroke-width="2"/><path d="M188 184L222 206 188 228Z" fill="white"/>
 <path d="M27 380H373" stroke="#ffffff55" stroke-width="5"/><path d="M27 380H254" stroke="#65edc2" stroke-width="5"/><circle cx="254" cy="380" r="7" fill="#65edc2"/></svg></div>
 <div class="badge"><b>✓</b><div>Video gespeichert<span>Movies / Clipora</span></div></div></div></section>
-<section id="iphone"><small>IPHONE &nbsp; / &nbsp; BETA 1</small>
-<h2>Clipora auf dem iPhone</h2>
-<p>Speichere MP4- und MOV-Videos oder exportiere die Tonspur als M4A. Du findest die Dateien unter „Auf meinem iPhone“ → „Clipora“. Über „Teilen“ kannst du kompatible Videos in Fotos sichern.</p>
-<div class="actions"><a class="btn" id="ipa" href="https://github.com/mcdjpower-coder/Clipora/releases/download/ios-v1.0.0-beta.1/Clipora.ipa">↓ &nbsp; Clipora.ipa laden</a><a href="#web">Ohne Installation zur Web-App</a></div>
-<p class="fine">Unsignierte IPA · iOS ab 13 als Build-Ziel · Die Installation erfordert einen Computer und eine kompatible AltStore-Version.</p>
-<details open><summary>So installierst du die IPA</summary>
-<ol><li>Richte AltServer auf deinem Computer und AltStore Classic auf deinem iPhone ein. Folge der Anleitung für <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows">Windows</a> oder <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">macOS</a>.</li>
-<li>Lade die IPA auf dem iPhone in „Dateien“. Öffne AltStore Classic, tippe unter „My Apps“ auf „+“ und wähle Clipora.ipa aus.</li>
-<li>Mit einem kostenlosen Apple-Konto gilt die Signatur sieben Tage. Lass AltServer regelmäßig im selben WLAN laufen oder verbinde dein iPhone per USB. Über <a href="https://faq.altstore.io/altstore-classic/your-altstore">„Refresh All“</a> kannst du die Signatur erneuern.</li></ol></details>
-<details><summary>Wie sieht Clipora auf dem iPhone aus?</summary><img src="iphone.png" style="width:100%;max-width:355px;border-radius:22px;margin-top:18px" alt="Startbildschirm mit Eingabe für den Videolink und Auswahl für Video oder M4A" loading="lazy"></details><details><summary>Welche Links kann die iPhone-Beta öffnen?</summary><p>Probiere den <a href="https://mcdjpower-coder.github.io/Clipora/demo.mp4">Testclip</a> oder füge einen direkten Videolink ein. Die App sucht auch nach öffentlich eingebetteten Videos. YouTube und TikTok sind experimentell. Bei TikTok muss der Anbieter einen freigegebenen Download bereitstellen. Die Qualitätsauswahl gilt für YouTube. Die App unterstützt weder Anmeldungen noch geschützte Inhalte.</p></details>
-</section>
-<section id="web"><small>WEB-APP &nbsp; / &nbsp; IPHONE &amp; PC</small><h2>Direkte Videodatei öffnen</h2>
-<p>Füge einen HTTPS-Link zu einer MP4-, MOV- oder WebM-Datei ein. Für Seitenlinks von YouTube oder TikTok nutze die App für Android oder iPhone.</p>
+<section id="web"><small>KOSTENLOS · OHNE WERBUNG</small><h2>Video speichern</h2>
+<p>Füge einen HTTPS-Link zu einer MP4-, MOV- oder WebM-Datei ein. YouTube- und TikTok-Seitenlinks lassen sich hier nicht herunterladen.</p>
+<details id="install"><summary><span aria-hidden="true">＋</span> Clipora zum Home-Bildschirm hinzufügen</summary>
+<ol><li>Öffne diese Seite in <strong>Safari</strong>. Tippe auf <strong>Teilen</strong> <svg aria-hidden="true" width="20" height="22" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H2V22H18V9H14M10 15V2M5 7L10 2L15 7"/></svg>, je nach Ansicht zuerst auf „Mehr“.</li>
+<li>Wähle <strong>„Zu Home-Bildschirm hinzufügen“</strong>. Falls der Eintrag fehlt, sieh unter „Aktionen bearbeiten“ nach.</li>
+<li>Aktiviere „Als Web-App öffnen“, falls angezeigt, und tippe auf <strong>„Hinzufügen“</strong>.</li></ol>
+<p>Jetzt startest du Clipora über das App-Symbol. Du brauchst keinen Computer und musst keine Signatur erneuern. <a href="https://support.apple.com/de-de/guide/iphone/iphea86e5236/ios">Anleitung von Apple ↗</a></p></details>
 <form><input aria-label="Direkter Videolink" required type="url" placeholder="https://…/video.mp4" autocomplete="off"><button class="btn">Video öffnen</button></form>
-<div id="msg" role="status"></div><button id="demo" class="link">Mit Testvideo ausprobieren</button>
+<div id="msg" role="status"></div><a id="original" class="btn outline" hidden target="_blank" rel="noreferrer noopener">Originalvideo öffnen ↗</a><button id="demo" class="link">Mit Testvideo ausprobieren</button>
 <div id="result" hidden><video controls playsinline preload="metadata"></video>
 <a id="save" class="btn" download rel="noreferrer noopener" target="_blank">Datei öffnen / speichern ↗</a> <button class="btn outline" hidden id="fileShare">Video teilen</button><p class="fine">Öffnet der Browser nur das Video? Wähle im Teilen-Menü „In Dateien sichern“ oder „Video sichern“, falls verfügbar.</p></div>
 </section>
+<section id="iphone"><details id="native"><summary>Optional · Native iPhone-App mit Computer installieren</summary><small>OPTIONAL · IPHONE</small>
+<h2>Native iPhone-Beta</h2>
+<p>Speichere MP4- und MOV-Videos oder exportiere die Tonspur als M4A. Du findest die Dateien unter „Auf meinem iPhone“ → „Clipora“. Über „Teilen“ kannst du kompatible Videos in Fotos sichern.</p>
+<div class="actions"><a class="btn" id="ipa" href="https://github.com/mcdjpower-coder/Clipora/releases/download/ios-v1.0.0-beta.1/Clipora.ipa">↓ &nbsp; Clipora.ipa laden</a><a href="#web">Zurück zur Web-App</a></div>
+<p class="fine">Unsignierte IPA · iOS ab 13 als Build-Ziel · Die Installation erfordert einen Computer und eine kompatible AltStore-Version.</p>
+<details><summary>So installierst du die IPA</summary>
+<ol><li>Richte AltServer auf deinem Computer und AltStore Classic auf deinem iPhone ein. Folge der Anleitung für <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows">Windows</a> oder <a href="https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos">macOS</a>.</li>
+<li>Lade die IPA auf dem iPhone in „Dateien“. Öffne AltStore Classic, tippe unter „My Apps“ auf „+“ und wähle Clipora.ipa aus.</li>
+<li>Mit einem kostenlosen Apple-Konto gilt die Signatur sieben Tage. Lass AltServer regelmäßig im selben WLAN laufen oder verbinde dein iPhone per USB. Über <a href="https://faq.altstore.io/altstore-classic/your-altstore">„Refresh All“</a> kannst du die Signatur erneuern.</li></ol></details>
+<details><summary>Wie sieht Native iPhone-Beta aus?</summary><img src="iphone.png" style="width:100%;max-width:355px;border-radius:22px;margin-top:18px" alt="Startbildschirm mit Eingabe für den Videolink und Auswahl für Video oder M4A" loading="lazy"></details><details><summary>Welche Links kann die iPhone-Beta öffnen?</summary><p>Probiere den <a href="https://mcdjpower-coder.github.io/Clipora/demo.mp4">Testclip</a> oder füge einen direkten Videolink ein. Die App sucht auch nach öffentlich eingebetteten Videos. YouTube und TikTok sind experimentell. Bei TikTok muss der Anbieter einen freigegebenen Download bereitstellen. Die Qualitätsauswahl gilt für YouTube. Die App unterstützt weder Anmeldungen noch geschützte Inhalte.</p></details>
+</details></section>
 <section id="android"><small>GUT ZU WISSEN</small><h2>Installation und Hilfe</h2>
-<details open><summary>Wie installiere ich Clipora auf Android?</summary><p>Lade die APK oben herunter und öffne sie. Erlaube bei Bedarf die Installation aus dieser Quelle für deinen Browser und entziehe ihm die Berechtigung danach wieder. Installiere nur die signierte Originaldatei. Prüfsumme und Updates findest du bei den <a href="https://github.com/mcdjpower-coder/Clipora/releases">GitHub-Releases</a>.</p></details>
+<details open><summary>Wie installiere ich Clipora auf Android?</summary><p>Lade die <a href="https://github.com/mcdjpower-coder/Clipora/releases/download/v1.0.0-beta.1/Clipora.apk">Android-APK</a> herunter und öffne sie. Erlaube bei Bedarf die Installation aus dieser Quelle für deinen Browser und entziehe ihm die Berechtigung danach wieder. Installiere nur die signierte Originaldatei. Prüfsumme und Updates findest du bei den <a href="https://github.com/mcdjpower-coder/Clipora/releases">GitHub-Releases</a>.</p></details>
 <details><summary>Welche Links funktionieren auf Android?</summary><p>Teile den Link mit Clipora oder füge ihn ein. Wähle MP4 oder MP3 und lasse die App offen. Clipora nutzt yt-dlp für viele Seiten, darunter YouTube und TikTok. Verfügbarkeit und Qualität hängen vom Anbieter und Video ab. Anmeldungen, geschützte Inhalte und Livestreams werden nicht unterstützt. Speichere nur Inhalte, für die du die Erlaubnis hast.</p></details>
-<details><summary>Kann ich die Web-App ohne Installation nutzen?</summary><p>Öffne diese Seite in Safari und wähle „Teilen“ und „Zum Home-Bildschirm“. Die Web-App öffnet direkte Videodateien. Ob du sie speichern kannst, hängt vom Dateianbieter und deinem Browser ab. MP3-Konvertierung gibt es nur unter Android.</p></details>
-<details><summary>Welche Daten werden übertragen?</summary><p>Die Apps für Android und iPhone verarbeiten Links lokal und kontaktiert die jeweiligen Videoanbieter und deren Dienste. Die Website liegt auf <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>. Beim Öffnen eines Videos erhält der Dateianbieter deine Anfrage und IP-Adresse. Clipora hat keine eigenen Analyse- oder Werbedienste.</p></details>
+<details><summary>Kann ich die Web-App ohne Installation nutzen?</summary><p>Ja, füge einfach einen direkten Videolink in das Feld ein. Die Web-App öffnet direkte Videodateien. Ob du sie speichern kannst, hängt vom Dateianbieter und deinem Browser ab. MP3-Konvertierung gibt es nur unter Android.</p></details>
+<details><summary>Welche Daten werden übertragen?</summary><p>Die Apps für Android und iPhone verarbeiten Links lokal und kontaktieren die jeweiligen Videoanbieter und deren Dienste. Die Website liegt auf <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a>. Beim Öffnen eines Videos erhält der Dateianbieter deine Anfrage und IP-Adresse. Clipora hat keine eigenen Analyse- oder Werbedienste.</p></details>
 </section><section id="support"><small>FREIWILLIG</small><h2>Clipora unterstützen</h2><p>Clipora ist kostenlos und werbefrei. Wenn dir die App gefällt, kannst du meine Arbeit mit einer Spende über StreamElements unterstützen. Alle Funktionen bleiben für alle frei.</p><a class="btn outline" href="https://streamelements.com/crankberlintv/tip" target="_blank" rel="noopener noreferrer">♡ &nbsp; Freiwillig spenden ↗</a></section></main>
 <footer>Clipora · Beta 1 <a href="https://github.com/mcdjpower-coder/Clipora/issues">Fehler melden ↗</a><a href="https://github.com/mcdjpower-coder/Clipora">Quellcode ↗</a></footer>
 </body></html>
