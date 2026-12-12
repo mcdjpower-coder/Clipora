@@ -12,7 +12,7 @@ function preview(){
   try { url = new URL(field.value.trim()); } catch (_) {}
   if (!url || url.protocol !== 'https:' || url.username || url.password ||
       !/\.(mp4|mov|webm)$/i.test(url.pathname)) {
-    message.textContent = 'Bitte einen direkten HTTPS-Dateilink mit .mp4, .mov oder .webm einfügen. Für Seitenlinks nutze Clipora für Android.';
+    message.textContent = 'Bitte einen direkten HTTPS-Dateilink mit .mp4, .mov oder .webm einfügen. Für Seitenlinks nutze Clipora für Android oder iPhone.';
     return;
   }
   select('#save').href = url.href;
@@ -81,4 +81,3 @@ fileButton.onclick=async()=>{
     }
   }finally{fileButton.disabled=false;}
 };
-
