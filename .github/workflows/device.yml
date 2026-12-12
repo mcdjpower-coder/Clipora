@@ -1,5 +1,11 @@
 name: Device test
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Android build run ID
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
@@ -11,7 +17,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 49002033863
+          run-id: ${{ inputs.build }}
           name: unsigned
       - name: Test signature
         run: |
@@ -28,5 +34,6 @@ jobs:
           arch: x86_64
           disable-animations: true
           script: bash smoke.sh
+
 
 

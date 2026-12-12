@@ -51,7 +51,7 @@ public class MainActivity extends Activity {
         b.setOnClickListener(action);add(b,10,52);return b;
     }
     void open(String path){
-        try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(SITE+path)));}
+        try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(path.startsWith("https://")?path:SITE+path)));}
         catch(Exception e){info.setText("Bitte öffne "+SITE+" im Browser.");}
     }
     public void onCreate(Bundle state){
@@ -90,6 +90,7 @@ public class MainActivity extends Activity {
         cancel.setVisibility(View.GONE);
         label("Lass Clipora bis zum Abschluss geöffnet. Du findest deine Dateien in Movies/Clipora oder Music/Clipora.",14,DIM,22);
         button("Hilfe und Updates  ↗",false,v->open("#android"));
+        button("♡  Freiwillig unterstützen  ↗",false,v->open("https://streamelements.com/crankberlintv/tip"));
         label("Clipora  ·  1.0.0 Beta 1  ·  GPLv3",13,DIM,18);
         shared(getIntent());
     }
@@ -191,4 +192,5 @@ public class MainActivity extends Activity {
         }
     }
 }
+
 
